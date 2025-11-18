@@ -19,10 +19,17 @@ export default function Navbar() {
     <>
       <nav className="fixed inset-x-0 top-0 z-50 bg-white shadow-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <a href="/" className="flex items-center gap-3">
-              <img src={logo} alt="Imago logo" className="h-10 w-10 object-contain" />
-              <span className="font-semibold text-lg text-gray-800">IMAGO</span>
+          <div className="flex items-center justify-between h-20">
+            {/* Logo and Name - bigger and wider */}
+            <a href="/" className="flex items-center gap-5">
+              <img
+                src={logo}
+                alt="Imago logo"
+                className="h-16 w-20 object-contain" // Increased height and width for bigger/wider logo
+              />
+              <span className="font-extrabold text-3xl md:text-4xl text-gray-800 tracking-tight">
+                IMAGO
+              </span>
             </a>
 
             <ul className="hidden md:flex items-center gap-6">
@@ -45,7 +52,7 @@ export default function Navbar() {
               <li>
                 <button
                   onClick={() => navigate('/to-upload')}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition"
+                  className="px-5 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition font-semibold text-base"
                 >
                   Get Started
                 </button>
@@ -74,15 +81,21 @@ export default function Navbar() {
       </nav>
 
       {/* spacer so fixed navbar doesn't cover page content */}
-      <div className="h-16 md:h-16" />
+      <div className="h-20 md:h-20" />
 
       {/* Full-screen mobile menu overlay */}
       {open && (
         <div className="fixed inset-0 z-40 bg-white flex flex-col">
           <div className="flex items-center justify-between px-6 py-4 border-b">
-            <a href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-              <img src={logo} alt="Imago logo" className="h-10 w-10 object-contain" />
-              <span className="font-semibold text-lg text-gray-800">IMAGO</span>
+            <a href="/" className="flex items-center gap-5" onClick={() => setOpen(false)}>
+              <img
+                src={logo}
+                alt="Imago logo"
+                className="h-16 w-20 object-contain" // Increased for mobile menu too
+              />
+              <span className="font-extrabold text-3xl text-gray-800 tracking-tight">
+                IMAGO
+              </span>
             </a>
             <button
               onClick={() => setOpen(false)}
@@ -106,8 +119,6 @@ export default function Navbar() {
                 {l.label}
               </a>
             ))}
-
-            
           </div>
 
           <div className="px-6 py-6 border-t text-center text-sm text-gray-600">
