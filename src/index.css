@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cyber Black / Electric Blue theme */
+:root{
+  --cyber-black: #071427;
+  --electric-blue: #0ea5ff;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+/* Use CSS variable instead of Tailwind @apply for custom color */
+body {
+  background-color: var(--cyber-black);
+  color: #e6f0ff;
+}
+
+/* Make focus rings use electric blue */
+:root { --tw-ring-color: var(--electric-blue); }
+
+/* Links default */
+a { color: var(--electric-blue); }
